@@ -1,0 +1,29 @@
+seed: 712938
+generated_conformers: 32
+retained_conformers: 16
+
+# The public HTS hits are included as target references so their activity is
+# guaranteed. The last three references are hidden from the playing agent and
+# create additional, structurally distinct activity islands.
+target:
+  - id: TARGET_REF_HIT_A
+    chembl_id: CHEMBL76596
+    smiles: "CC1(C)Oc2ccc(C#N)cc2[C@@H](c2cccc[n+]2[O-])[C@@H]1O"
+  - id: TARGET_REF_HIT_B
+    chembl_id: CHEMBL428918
+    smiles: "CON(C)C(=O)c1cn2c(C)c(C)nc2c2c1CC[C@H](c1ccccc1)O2"
+  - id: TARGET_REF_HIT_C
+    chembl_id: CHEMBL399082
+    smiles: "CS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)nc2C2CCCCC2)nc1"
+  - id: TARGET_REF_HIDDEN_01
+    chembl_id: CHEMBL403553
+    smiles: "CC#CCn1c(N2CCC[C@@H](N)C2)nc2cnn(Cc3nc(C)c4ccccc4n3)c(=O)c21"
+  - id: TARGET_REF_HIDDEN_04
+    chembl_id: CHEMBL222318
+    smiles: "COc1cc2c(cc1OCCN1CCOCC1)ncn2-c1cc(OCc2ccccc2C(F)(F)F)c(C#N)s1"
+  - id: TARGET_REF_HIDDEN_09
+    chembl_id: CHEMBL479606
+    smiles: "COC(=O)C1CCN(c2cccc(S(=O)(=O)N3CCN(c4ccc(F)cc4C(F)(F)F)C[C@H]3C)c2)C1"
+
+# Deliberately disabled for the first playable, single-target world.
+offtarget_1: []

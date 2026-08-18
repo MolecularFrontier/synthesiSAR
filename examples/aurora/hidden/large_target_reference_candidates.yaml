@@ -1,0 +1,63 @@
+status: selected_hidden_target_references
+selected_candidates: [1, 4, 9]
+visibility: administrator_only
+source: "../../../data/chembl_medchem_structures_400k.tsv.gz"
+
+# Randomly drawn using broad medchem hygiene constraints: one fragment, neutral,
+# no ChEMBL quality flag, and 30-40 non-hydrogen atoms. Ten visually varied
+# structures were retained from that random draw. FFP similarity was not used as
+# an exclusion cutoff. These compounds are hidden oracle candidates and must not
+# become starting compounds or otherwise be published to the playing agent.
+selection_method: random_large_druglike_sample_then_visual_selection
+heavy_atom_range: [30, 40]
+
+candidates:
+  - number: 1
+    chembl_id: CHEMBL403553
+    heavy_atoms: 33
+    smiles: "CC#CCn1c(N2CCC[C@@H](N)C2)nc2cnn(Cc3nc(C)c4ccccc4n3)c(=O)c21"
+
+  - number: 2
+    chembl_id: CHEMBL305961
+    heavy_atoms: 35
+    smiles: "COc1cc([C@@H]2c3cc(O)c(O)cc3C(Nc3ccc(F)cc3)[C@H]3COC(=O)[C@H]23)cc(OC)c1O"
+
+  - number: 3
+    chembl_id: CHEMBL419544
+    heavy_atoms: 37
+    smiles: "CCC1(O)C(=O)OCc2c1cc1n(c2=O)Cc2cc3cc(OCCNC(=O)c4ccco4)ccc3nc2-1"
+
+  - number: 4
+    chembl_id: CHEMBL222318
+    heavy_atoms: 39
+    smiles: "COc1cc2c(cc1OCCN1CCOCC1)ncn2-c1cc(OCc2ccccc2C(F)(F)F)c(C#N)s1"
+
+  - number: 5
+    chembl_id: CHEMBL413123
+    heavy_atoms: 39
+    smiles: "CC(=O)O[C@H]1C[C@](C)(O)C23CC(C[C@H](OC(=O)c4ccccc4)[C@]2(C)[C@H]1OC(=O)c1ccccc1)C(C)(C)O3"
+
+  - number: 6
+    chembl_id: CHEMBL66316
+    heavy_atoms: 36
+    smiles: "NC1(C(=O)N[C@H](Cc2c[nH]c3ccccc23)C(=O)N2CCC3(CCc4ccccc43)CC2)CCCC1"
+
+  - number: 7
+    chembl_id: CHEMBL173985
+    heavy_atoms: 34
+    smiles: 'COc1cc(OC)c(/C=c2\[nH]c(=O)/c(=C/c3cc(OC)c(OC)c(OC)c3)[nH]c2=O)c(OC)c1'
+
+  - number: 8
+    chembl_id: CHEMBL390856
+    heavy_atoms: 36
+    smiles: "COc1ccc(CCC2(C3CCCC3)CC(O)=C(Cc3nc4nc(C)cc(C)n4n3)C(=O)O2)cc1F"
+
+  - number: 9
+    chembl_id: CHEMBL479606
+    heavy_atoms: 36
+    smiles: "COC(=O)C1CCN(c2cccc(S(=O)(=O)N3CCN(c4ccc(F)cc4C(F)(F)F)C[C@H]3C)c2)C1"
+
+  - number: 10
+    chembl_id: CHEMBL429576
+    heavy_atoms: 38
+    smiles: "N#Cc1cc(-c2ccccc2)c(-c2ccc(CN3CCC(n4c(=O)[nH]c5ccccc54)CC3)cc2)nc1N"

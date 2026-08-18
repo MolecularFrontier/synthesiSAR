@@ -1,0 +1,135 @@
+synthesisar_version: "0.1"
+
+project:
+  name: "Project Aurora"
+  seed: 712938
+  start_date: "2021-03-01"
+
+starting_compounds:
+  - id: HIT-A
+    smiles: "CC1(C)Oc2ccc(C#N)cc2[C@@H](c2cccc[n+]2[O-])[C@@H]1O"
+  - id: HIT-B
+    smiles: "CON(C)C(=O)c1cn2c(C)c(C)nc2c2c1CC[C@H](c1ccccc1)O2"
+  - id: HIT-C
+    smiles: "CS(=O)(=O)c1ccc(-n2nc(C(F)(F)F)nc2C2CCCCC2)nc1"
+
+# These sections are parsed and preserved as world-generation specifications.
+# Their typed resolution is the next implementation slice.
+chemical_space:
+  source: "../../../data/chembl_medchem_structures_400k.tsv.gz"
+  anchors:
+    count: 20000
+    strategy: nearest_to_any_starting_compound
+    candidate_count_per_start: 30000
+    fingerprint: ocl_ffp
+
+potency_oracle:
+  type: phesa_consensus
+  references:
+    source: sdf
+    file: "hidden/target_refs.sdf"
+    ensemble_file: "hidden/target_conformers.sdf"
+    conformers:
+      generate: false
+      selection: lowest_energy
+  consensus:
+    mean_weight: 0.00
+    geometric_weight: 0.00
+    best_match_weight: 1.00
+    epsilon: 0.10
+  transform:
+    expression: "4.0 + 6.0 * pow(score, 2.2)"
+  hidden_field:
+    amplitude: 0.45
+    neighbors: 20
+    kernel_width: 0.10
+
+# Off-target pharmacology is intentionally deferred for the first playable world.
+offtargets: []
+
+endpoints:
+  logd:
+    oracle:
+      type: formula
+      expression: >-
+        -0.30 + 0.90 * clogp - 0.004 * tpsa - 0.25 * abs(formal_charge)
+    hidden_field:
+      amplitude: 0.05
+      neighbors: 100
+      kernel_width: 0.30
+
+  solubility:
+    oracle:
+      type: formula
+      expression: >-
+        4.2 - 0.65 * logd - 0.003 * mw - 0.70 * aromatic_fraction + 0.006 * tpsa
+    hidden_field:
+      amplitude: 0.25
+      neighbors: 50
+      kernel_width: 0.20
+
+  hlm:
+    oracle:
+      type: formula
+      expression: >-
+        8.0 + 5.0 * max(logd, 0) + 3.0 * aromatic_rings + 0.015 * mw
+    hidden_field:
+      amplitude: 0.35
+      neighbors: 25
+      kernel_width: 0.12
+
+  permeability:
+    oracle:
+      type: formula
+      expression: >-
+        2.0 + 0.4 * logd - 0.025 * tpsa - 0.35 * hbd - 0.08 * rotatable_bonds
+    hidden_field:
+      amplitude: 0.15
+      neighbors: 75
+      kernel_width: 0.25
+
+assays:
+  potency:
+    oracle: potency
+    turnaround_days: 1
+    capacity_per_day: 96
+    noise_sd: 0.15
+  logd:
+    oracle: logd
+    turnaround_days: 2
+    capacity_per_day: 48
+    noise_sd: 0.08
+  solubility:
+    oracle: solubility
+    turnaround_days: 3
+    capacity_per_day: 32
+    noise_sd: 0.20
+  hlm:
+    oracle: hlm
+    turnaround_days: 4
+    capacity_per_day: 24
+    noise_sd: 0.15
+  permeability:
+    oracle: permeability
+    turnaround_days: 4
+    capacity_per_day: 24
+    noise_sd: 0.12
+
+synthesis:
+  turnaround_days:
+    mean: 4
+    sd: 1.5
+  capacity_per_day: 10
+  success_probability: 0.92
+
+project_goal:
+  target_pic50:
+    min: 8.0
+  selectivity_fold:
+    min: 100
+  solubility:
+    min: 50
+  hlm:
+    max: 20
+  permeability:
+    min: 10
