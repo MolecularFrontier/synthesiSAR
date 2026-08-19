@@ -9,6 +9,10 @@ import java.security.NoSuchAlgorithmException;
 public final class DeterministicNoise {
     private DeterministicNoise() {}
 
+    public static long stableLong(long projectSeed, String namespace, String key) {
+        return ByteBuffer.wrap(digest(projectSeed, namespace, key), 0, Long.BYTES).getLong();
+    }
+
     public static double gaussian(long projectSeed, String endpointId, String anchorId) {
         byte[] digest = digest(projectSeed, endpointId, anchorId);
         long first = ByteBuffer.wrap(digest, 0, Long.BYTES).getLong();

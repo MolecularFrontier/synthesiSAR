@@ -28,3 +28,8 @@ replay_pid*
 # Generated worlds are deliberately not source files.
 /projects/*/hidden/
 /projects/*/state/
+
+# Generated example-world materialization (frozen reference SDFs remain tracked).
+/examples/*/hidden/anchors.tsv.gz
+/examples/*/hidden/world.resolved.yaml
+/examples/*/state/

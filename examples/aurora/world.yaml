@@ -22,6 +22,8 @@ chemical_space:
     strategy: nearest_to_any_starting_compound
     candidate_count_per_start: 30000
     fingerprint: ocl_ffp
+    diversity_selection:
+      enabled: true
 
 potency_oracle:
   type: phesa_consensus
@@ -33,12 +35,21 @@ potency_oracle:
       generate: false
       selection: lowest_energy
   consensus:
-    mean_weight: 0.00
-    geometric_weight: 0.00
-    best_match_weight: 1.00
-    epsilon: 0.10
+    type: ranked_bridge
+    similarity_cap: 0.75
+    linear:
+      - rank: 1
+        weight: 1.5
+      - rank: 2
+        weight: 1.0
+    bridge:
+      ranks: [3, 4, 5]
+      threshold: 0.40
+      exponent: 2.0
+      weight: 2.0
+      max_contribution: 4.0
   transform:
-    expression: "4.0 + 6.0 * pow(score, 2.2)"
+    intercept: 4.0
   hidden_field:
     amplitude: 0.45
     neighbors: 20
@@ -125,8 +136,7 @@ synthesis:
 project_goal:
   target_pic50:
     min: 8.0
-  selectivity_fold:
-    min: 100
+
   solubility:
     min: 50
   hlm:
